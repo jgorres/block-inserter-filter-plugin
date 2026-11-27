@@ -18,6 +18,8 @@
  *     gelaufen ist.
  *   - defensiv via LIKE: alle uebrigen jgor_bif_*- und jg_gbbf_*-
  *     Eintraege in wp_options (inkl. eventueller Transients).
+ *   - review notice (since 2.2.0): installation timestamp per site
+ *     and the per-user decisions in user meta.
  *
  * Multisite: per-Site-Aufraeumen plus netzwerkweite Sentinel-Optionen
  * `jgor_bif_network_swept_v2` und `jg_gbbf_network_swept_v1_5` entfernen.
@@ -32,6 +34,16 @@
  */
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+/*
+ * The review notice class knows its own option and user meta keys; the
+ * file_exists() check keeps a partial deployment from fataling the
+ * uninstall.
+ */
+$jgor_bif_review_notice_file = __DIR__ . '/includes/class-jgor-bif-review-notice.php';
+if ( file_exists( $jgor_bif_review_notice_file ) ) {
+	require_once $jgor_bif_review_notice_file;
+}
+
 /**
  * Plugin-Daten einer einzelnen Site aufraeumen.
  *
@@ -42,6 +54,15 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  */
 function jgor_bif_uninstall_cleanup_current_site(): void {
 	global $wpdb;
+
+	/*
+	 * Review notice: installation timestamp of this site and the
+	 * decisions of all users. The LIKE cleanup below would catch the
+	 * option as well, but not the user meta.
+	 */
+	if ( class_exists( 'JGOR_BIF_Review_Notice' ) ) {
+		JGOR_BIF_Review_Notice::uninstall();
+	}
 
 	// 1) Statisch benannte Optionen sauber via WP-API entfernen,
 	// damit ein evtl. persistenter Object-Cache mit-invalidiert

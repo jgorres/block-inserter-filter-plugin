@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Block Inserter Filter 2.1.5\n"
+"Project-Id-Version: Block Inserter Filter 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/block-inserter-filter\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-03T14:00:09+00:00\n"
+"POT-Creation-Date: 2026-11-27T08:34:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: block-inserter-filter\n"
@@ -133,4 +133,34 @@ msgstr ""
 
 #: includes/class-jgor-bif-plugin.php:196
 msgid "Settings"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-jgor-bif-review-notice.php:208
+#, php-format
+msgid "You have been using %s for a while now. If it is useful to you, a short review on WordPress.org helps others find it. Thank you!"
+msgstr ""
+
+#: includes/class-jgor-bif-review-notice.php:215
+msgid "Rate this plugin"
+msgstr ""
+
+#: includes/class-jgor-bif-review-notice.php:215
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-jgor-bif-review-notice.php:217
+msgid "Remind me later"
+msgstr ""
+
+#: includes/class-jgor-bif-review-notice.php:219
+msgid "Don’t show again"
+msgstr ""
+
+#: includes/class-jgor-bif-review-notice.php:240
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-jgor-bif-review-notice.php:254
+msgid "Unknown action."
 msgstr ""
