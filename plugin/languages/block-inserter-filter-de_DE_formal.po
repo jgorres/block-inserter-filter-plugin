@@ -174,7 +174,7 @@ msgstr "Einstellungen"
 #: includes/class-jgor-bif-review-notice.php:208
 #, php-format
 msgid "You have been using %s for a while now. If it is useful to you, a short review on WordPress.org helps others find it. Thank you!"
-msgstr "Sie verwenden %s nun schon eine Weile. Wenn Ihnen das Plugin nützt, hilft eine kurze Bewertung auf WordPress.org anderen, es zu finden. Vielen Dank!"
+msgstr "Sie verwenden %s nun schon eine Weile. Wenn Ihnen das Plugin nützt, hilft eine kurze Rezension auf WordPress.org anderen, es zu finden. Vielen Dank!"
 
 #: includes/class-jgor-bif-review-notice.php:215
 msgid "Rate this plugin"
