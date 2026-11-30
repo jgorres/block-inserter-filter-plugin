@@ -84,7 +84,8 @@ add_action( 'plugins_loaded', 'jgor_bif_init' );
  * waiting period from. An existing timestamp is kept, so deactivating
  * and reactivating the plugin does not restart the period. Sites that
  * update from an earlier version never run this hook; for them the
- * class sets the timestamp on the first admin request.
+ * class sets the timestamp when an administrator first opens the
+ * dashboard, the plugin list or the settings screen after the update.
  *
  * @return void
  */

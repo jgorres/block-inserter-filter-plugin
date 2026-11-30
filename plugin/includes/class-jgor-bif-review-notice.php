@@ -20,7 +20,7 @@
  * is compared by install.sh --check.
  *
  * @package Block_Inserter_Filter
- * @version 1.0.0
+ * @version 1.1.0
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -37,7 +37,7 @@ final class JGOR_BIF_Review_Notice {
 	/**
 	 * Version of the Review Notice template this copy was generated from.
 	 */
-	public const MODULE_VERSION = '1.0.0';
+	public const MODULE_VERSION = '1.1.0';
 
 	/**
 	 * Option holding the Unix timestamp of the first activation (autoload off).
@@ -108,6 +108,16 @@ final class JGOR_BIF_Review_Notice {
 	private static $args = null;
 
 	/**
+	 * Whether uninstall() has already removed the user meta in this request.
+	 *
+	 * User meta is network-wide, so on multisite one deletion covers all
+	 * sites although uninstall() is called once per site.
+	 *
+	 * @var bool
+	 */
+	private static $user_meta_deleted = false;
+
+	/**
 	 * Stores the arguments and registers the hooks (admin only).
 	 *
 	 * A second call is ignored so that a plugin bootstrapped twice (tests,
@@ -159,7 +169,6 @@ final class JGOR_BIF_Review_Notice {
 			return;
 		}
 
-		add_action( 'admin_init', array( __CLASS__, 'ensure_installed_at' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'render' ) );
 		add_action( 'admin_post_' . self::ADMIN_ACTION, array( __CLASS__, 'handle_action' ) );
 	}
@@ -176,21 +185,6 @@ final class JGOR_BIF_Review_Notice {
 	 */
 	public static function activate(): void {
 		add_option( self::OPTION_INSTALLED, time(), '', false );
-	}
-
-	/**
-	 * Creates the timestamp for installations that predate the module.
-	 *
-	 * Runs on admin_init: sites that received the module through an update
-	 * never ran the activation hook, so the waiting period starts with the
-	 * first admin request after the update.
-	 *
-	 * @return void
-	 */
-	public static function ensure_installed_at(): void {
-		if ( false === get_option( self::OPTION_INSTALLED, false ) ) {
-			self::activate();
-		}
 	}
 
 	/**
@@ -304,22 +298,32 @@ final class JGOR_BIF_Review_Notice {
 	/**
 	 * Removes everything the module stored.
 	 *
-	 * Call this from uninstall.php after loading this file. The user meta
-	 * is deleted for all users; on multisite the option is deleted for the
-	 * site the plugin is uninstalled on.
+	 * Call this from uninstall.php after loading this file, on multisite
+	 * once per site: the option is deleted for the current site, the user
+	 * meta for all users. User meta is network-wide, so it is deleted by the
+	 * first call only and later calls of the same request skip it.
 	 *
 	 * @return void
 	 */
 	public static function uninstall(): void {
 		delete_option( self::OPTION_INSTALLED );
+
+		if ( self::$user_meta_deleted ) {
+			return;
+		}
+
 		delete_metadata( 'user', 0, self::META_STATUS, '', true );
+		self::$user_meta_deleted = true;
 	}
 
 	/**
 	 * Decides whether the current request should show the notice.
 	 *
 	 * Checks in order of cost: enabled filter, capability, screen, waiting
-	 * period, per-user status, optional usage callback.
+	 * period, per-user status, optional usage callback. The timestamp option
+	 * is stored without autoload and costs a database query, so it is read
+	 * only after capability and screen have matched, never on other admin
+	 * requests (AJAX, heartbeat, foreign screens).
 	 *
 	 * @return bool
 	 */
@@ -360,7 +364,20 @@ final class JGOR_BIF_Review_Notice {
 			return false;
 		}
 
-		$installed = (int) get_option( self::OPTION_INSTALLED, 0 );
+		$installed = get_option( self::OPTION_INSTALLED, false );
+
+		if ( false === $installed ) {
+			/*
+			 * Installations that predate the module: sites that received it
+			 * through an update never ran the activation hook. The waiting
+			 * period starts now, with the first visit of an administrator to
+			 * one of the notice screens after the update.
+			 */
+			self::activate();
+			return false;
+		}
+
+		$installed = is_numeric( $installed ) ? (int) $installed : 0;
 
 		if ( $installed <= 0 ) {
 			return false;

@@ -1,6 +1,6 @@
 # Block Inserter Filter – Konzept und Aufbau
 
-Version: 1.1 · Stand: 27.11.2026 · Plugin-Version: 2.2.0
+Version: 1.2 · Stand: 30.11.2026 · Plugin-Version: 2.2.0
 
 ## 1. Zweck
 
@@ -80,7 +80,7 @@ Plugin Check auf dem entpackten ZIP:
 
 ## 6. Bewertungshinweis (Review Notice)
 
-Gemeinsames Modul aus `~/dev/jgorres-im-WP-Repository/_review-notice/` (Modul 1.0.0, Konzept
+Gemeinsames Modul aus `~/dev/jgorres-im-WP-Repository/_review-notice/` (Modul 1.1.0 seit 30.11.2026, vorher 1.0.0, Konzept
 dort). Es bittet Administratoren 14 Tage nach der Aktivierung einmal um eine Bewertung im
 WordPress-Verzeichnis: drei Links ohne JavaScript (bewerten, 30 Tage vertagen, nie wieder),
 Status je Benutzer, keine Datenübertragung. Eingebaut mit Plugin 2.2.0.
@@ -116,3 +116,4 @@ Status je Benutzer, keine Datenübertragung. Eingebaut mit Plugin 2.2.0.
 | --- | --- | --- |
 | 1.0 | 03.10.2026 | Erste Fassung beim Umbau auf das Ordnerschema (Plugin 2.1.5: `Plugin URI`, Dateien nach `plugin/`, Nebenordner `-assets`, `-glotpress`, `-SVN` eingezogen, `build.sh`, `LICENSE`) |
 | 1.1 | 27.11.2026 | Plugin 2.2.0: Bewertungshinweis (Review Notice 1.0.0), erster Aktivierungshook `jgor_bif_activate()`, `uninstall.php` löscht auch die User-Meta; neuer Abschnitt 6 |
+| 1.2 | 30.11.2026 | Bewertungshinweis: Kopie auf Modul 1.1.0 erneuert (Zeitstempel wird nur auf Dashboard, Plugin-Liste und Einstellungsseite gelesen statt bei jedem Admin-Aufruf, User-Meta bei der Deinstallation einmal gelöscht); Kommentar im Aktivierungshook angepasst; Einbau am 30.11.2026 durchgesehen, ohne Befund; Plugin-Version bleibt 2.2.0, weil unveröffentlicht (WordPress.org: 2.1.4) |
